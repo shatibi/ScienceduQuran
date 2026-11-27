@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Sciences du Coran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Figtree:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <svg class="pat" aria-hidden="true"><defs><pattern id="tile" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4" transform="translate(28 28)"><rect x="-14" y="-14" width="28" height="28"/><rect x="-14" y="-14" width="28" height="28" transform="rotate(45)"/><circle r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+  <div class="wrap">
+    <h1><span class="ar" lang="ar">علوم القرآن</span>Quiz de révision</h1>
+    <p>Sciences du Coran, Niveau 2, Semestre 1 : questions tirées du manuel et des slides.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+
+    <!-- Écran 1 : réglages -->
+    <section id="setup" class="screen">
+      <div class="setup-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Parties à réviser</h2>
+            <div class="quick">
+              <button type="button" class="link" data-pick="all">Tout</button>
+              <button type="button" class="link" data-pick="p1">Intro + 1ère partie</button>
+              <button type="button" class="link" data-pick="none">Aucune</button>
+            </div>
+          </div>
+          <div id="parts"></div>
+        </div>
+
+        <div class="panel side">
+          <h2>Nombre de questions</h2>
+          <div class="counts" id="counts" role="radiogroup" aria-label="Nombre de questions"></div>
+
+          <label class="opt"><input type="checkbox" id="hint"> <span>Indice : afficher le nombre de bonnes réponses</span></label>
+          <label class="opt"><input type="checkbox" id="instant" checked> <span>Correction après chaque question</span></label>
+
+          <p class="avail" id="avail"></p>
+          <button type="button" class="primary" id="start">Lancer le quiz</button>
+          <p class="note">Les questions et l’ordre des réponses sont tirés au hasard à chaque partie. Une question peut avoir une ou plusieurs bonnes réponses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Écran 2 : question -->
+    <section id="quiz" class="screen" hidden>
+      <div class="bar">
+        <span id="counter"></span>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <span id="live"></span>
+        <button type="button" class="link" id="quit">Arrêter</button>
+      </div>
+
+      <article class="qcard">
+        <p class="tag" id="qpart"></p>
+        <h2 id="qtext"></h2>
+        <p class="kind" id="qkind"></p>
+        <div class="choices" id="choices"></div>
+
+        <div class="feedback" id="feedback" hidden>
+          <p class="verdict" id="verdict"></p>
+          <p id="expl"></p>
+          <p class="src" id="src"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary" id="check" disabled>Valider</button>
+          <button type="button" class="primary" id="next" hidden>Question suivante</button>
+        </div>
+        <p class="keys">Clavier : touches 1 à 4 pour cocher, Entrée pour valider.</p>
+      </article>
+    </section>
+
+    <!-- Écran 3 : résultats -->
+    <section id="result" class="screen" hidden>
+      <div class="score-row">
+        <div class="score">
+          <b id="score"></b>
+          <span id="scoreTxt"></span>
+        </div>
+        <div class="panel parts-score">
+          <h2>Par partie</h2>
+          <div id="byPart"></div>
+        </div>
+      </div>
+      <div class="actions wrap-actions">
+        <button type="button" class="primary" id="retryWrong">Refaire mes erreurs</button>
+        <button type="button" class="secondary" id="again">Nouveau tirage, mêmes parties</button>
+        <button type="button" class="secondary" id="back">Changer de parties</button>
+      </div>
+      <div class="panel">
+        <h2 id="wrongTitle">À revoir</h2>
+        <div id="wrongList"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Contenu : manuel « Sciences du Coran » (U. Mathieu) et slides du cours. Les questions sont dans <code>questions.js</code>.</div></footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
